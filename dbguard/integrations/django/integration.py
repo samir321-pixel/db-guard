@@ -3,7 +3,7 @@ from typing import Any, Dict
 from django.conf import settings
 from django.db import transaction
 
-from dbguard import IntegrationError
+from dbguard.integrations.error_codes import IntegrationError
 from dbguard.integrations.base import FrameworkIntegration
 
 
@@ -11,40 +11,31 @@ class DjangoIntegration(FrameworkIntegration):
     """DBGuard integration with Django framework."""
 
     def get_database_config(self, connection_alias: str = "default") -> Dict[str, Any]:
-        """
-        Extract database configuration from Django settings.
-
-        Args:
-            connection_alias: Django database connection alias
-
-        Returns:
-            Dictionary with connection details
-
-        Raises:
-            IntegrationError: If configuration is missing or invalid
-        """
         try:
             db_config = settings.DATABASES.get(connection_alias)
             if not db_config:
                 raise IntegrationError(
                     f"Database connection '{connection_alias}' not found in Django settings"
                 )
-
-            # Only PostgreSQL is currently supported
             engine = db_config.get("ENGINE", "")
-            if "postgresql" not in engine:
+            if "postgresql" in engine:
+                return {
+                    "type": "postgresql",
+                    "host": db_config.get("HOST", "localhost"),
+                    "port": int(db_config.get("PORT", 5432)),
+                    "database": db_config.get("NAME"),
+                    "user": db_config.get("USER"),
+                    "password": db_config.get("PASSWORD", ""),
+                }
+            elif "sqlite3" in engine:
+                return {
+                    "type": "sqlite3",
+                    "path": db_config.get("NAME"),
+                }
+            else:
                 raise IntegrationError(
-                    f"DBGuard currently supports PostgreSQL only. "
-                    f"Found engine: {engine}"
+                    f"unsupported engine: {engine}."
                 )
-
-            return {
-                "host": db_config.get("HOST", "localhost"),
-                "port": int(db_config.get("PORT", 5432)),
-                "database": db_config.get("NAME"),
-                "user": db_config.get("USER"),
-                "password": db_config.get("PASSWORD", ""),
-            }
         except IntegrationError:
             raise
         except Exception as e:

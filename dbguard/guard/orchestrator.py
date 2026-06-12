@@ -1,8 +1,8 @@
 """Main DBGuard orchestrator class."""
 from typing import Any, Dict
 
-from databases.enums import DatabaseType
-from databases.executors import SQLite3Executor, PostgreSQLExecutor
+from dbguard.databases.enums import DatabaseType
+from dbguard.databases.executors import SQLite3Executor, PostgreSQLExecutor
 from dbguard.config_loader import ConfigLoader
 from dbguard.core import StateValidator, RowNotFoundError
 from dbguard.databases.executors.postgres import create_postgres_connection

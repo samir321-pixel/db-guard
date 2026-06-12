@@ -1,0 +1,8 @@
+{
+  "mode": "STRICT",
+  "application": "Django",
+  "database": {
+    "type": "sqlite3",
+    "path": "db.sqlite3"
+  }
+}

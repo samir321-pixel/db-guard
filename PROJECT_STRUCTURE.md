@@ -162,7 +162,7 @@ Main coordination class:
 ```python
 guard = DBGuard(
     integration=DjangoIntegration(),
-    config_path=".db_guard"
+    config_path="examples/db_guard_examples/.db_guard"
 )
 
 # Verify state

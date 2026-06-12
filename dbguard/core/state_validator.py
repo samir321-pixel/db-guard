@@ -14,35 +14,17 @@ class StateValidator:
     def validate(
         expected_state: Dict[str, Any],
         actual_state: Dict[str, Any],
+        table_name: str,
+        primary_key_value: Any,
         mode: str = "STRICT",
-        table_name: str | None = None,
-        primary_key_value: Any | None = None,
     ) -> bool:
-        """
-        Validate actual state matches expected state.
-
-        Args:
-            expected_state: Dictionary of expected field values
-            actual_state: Dictionary of actual field values from database
-            mode: "STRICT" to raise error, "WARN" to log warning
-            table_name: Optional table name for error context
-            primary_key_value: Optional primary key value for error context
-
-        Returns:
-            True if validation passes
-
-        Raises:
-            StateMismatchError: If validation fails in STRICT mode
-        """
         differences = StateValidator._find_differences(expected_state, actual_state)
 
         if not differences:
             return True
-
         error_message = StateValidator._format_error_message(
             differences, table_name, primary_key_value
         )
-
         if mode == "STRICT":
             raise StateMismatchError(
                 message=error_message,
@@ -84,7 +66,7 @@ class StateValidator:
     @staticmethod
     def _format_error_message(
         differences: Dict[str, Dict[str, Any]],
-        table_name: str | None = None,
+        table_name: str,
         primary_key_value: Any | None = None,
     ) -> str:
         """

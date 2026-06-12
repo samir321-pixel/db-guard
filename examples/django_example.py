@@ -10,7 +10,7 @@ from dbguard import DBGuard, DjangoIntegration
 # Initialize DBGuard once (typically in your Django app's apps.py or __init__.py)
 guard: DBGuard = DBGuard(
     integration=DjangoIntegration(),
-    config_path=".db_guard"
+    config_path="db_guard_examples/.db_guard"
 )
 
 

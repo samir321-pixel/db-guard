@@ -119,7 +119,7 @@ from dbguard import DBGuard, DjangoIntegration
 
 guard = DBGuard(
     integration=DjangoIntegration(),
-    config_path=".db_guard"  # optional
+    config_path="examples/db_guard_examples/.db_guard"  # optional
 )
 
 # Verify state after save
@@ -374,3 +374,4 @@ MIT - See LICENSE file
 - [ ] Web dashboard for monitoring
 - [ ] SQLAlchemy ORM integration
 
+Local: pip install -e C:\Users\saitw\Documents\GitHub\DBGuard\DBGuard
