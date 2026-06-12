@@ -256,10 +256,10 @@ def create_user_with_error_handling(username: str, email: str):
 # settings.py
 DBGUARD_MODE = "STRICT"  # or "WARN"
 
-# If you want to check guard status
+# If you want to check state_verifier status
 from dbguard import DBGuard, DjangoIntegration
-guard = DBGuard(DjangoIntegration())
-print(f"Mode: {guard.get_mode()}")
-print(f"Application: {guard.get_application()}")
+state_verifier = DBGuard(DjangoIntegration())
+print(f"Mode: {state_verifier.get_mode()}")
+print(f"Application: {state_verifier.get_application()}")
 """
 

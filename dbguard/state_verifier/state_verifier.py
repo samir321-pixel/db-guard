@@ -4,15 +4,12 @@ from typing import Any, Dict
 from dbguard.databases import DatabaseProvider
 from dbguard.config_loader import ConfigLoader
 from dbguard.core import StateValidator, RowNotFoundError
-from dbguard.integrations import FrameworkIntegration
 
-class DBGuard:
+class StateVerifier:
     def __init__(
         self,
-        integration: FrameworkIntegration,
         config_path: str = ".db_guard",
     ) -> None:
-        self.integration = integration
         self.config_loader = ConfigLoader(config_path)
         self.config_loader.validate()
         self.db_config = self.config_loader.get_database_config()
