@@ -1,7 +1,6 @@
 from dbguard.guard import DBGuard
-from dbguard.integrations.django import DjangoIntegration
+from dbguard.integrations.django_integration import DjangoIntegration
 from dbguard.core import (
-    DBGuardException,
     StateMismatchError,
     RowNotFoundError,
     ConfigurationError,
@@ -12,7 +11,6 @@ __version__ = "0.1.0"
 
 __all__ = [
     "DBGuard",
-    "DBGuardException",
     "StateMismatchError",
     "RowNotFoundError",
     "ConfigurationError",

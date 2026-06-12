@@ -30,7 +30,7 @@ class ConfigLoader:
     def validate(self) -> bool:
         """Triggers the full validation process."""
         self._load_config()
-        self._validator.validate(self._config) # type: ignore
+        self._validator.validate(self._config)
         return True
 
     def get_mode(self) -> str:
@@ -40,7 +40,7 @@ class ConfigLoader:
         return str(self._config.get("application"))
 
     def get_database_config(self) -> Dict[str, Any]:
-        return self._config.get("database", {}) # type: ignore
+        return self._config.get("database", {})
 
     def get_config(self) -> Dict[str, Any]:
-        return self._config.copy() # type: ignore
+        return self._config.copy()

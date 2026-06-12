@@ -2,7 +2,7 @@
 import logging
 from typing import Any, Dict
 
-from .exception import StateMismatchError
+from core.exceptions.state_mismatch_error import StateMismatchError
 
 logger = logging.getLogger(__name__)
 

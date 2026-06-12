@@ -1,7 +1,7 @@
 from typing import Any, Dict, Optional
 from psycopg2 import sql
 from dbguard.databases.error_codes import ExecutorError
-from dbguard.databases.executors.base_database_executor_strategy import BaseDatabaseExecutorStrategy
+from dbguard.databases.executors.base_database_executor import BaseDatabaseExecutorStrategy
 
 class PostgreSQLExecutor(BaseDatabaseExecutorStrategy):
     def __init__(self, connection: Any) -> None:

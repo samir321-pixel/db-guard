@@ -1,7 +1,7 @@
 import sqlite3
 from typing import Any, Dict, Optional
 from dbguard.databases.error_codes import ExecutorError
-from dbguard.databases.executors.base_database_executor_strategy import BaseDatabaseExecutorStrategy
+from dbguard.databases.executors.base_database_executor import BaseDatabaseExecutorStrategy
 
 class SQLite3Executor(BaseDatabaseExecutorStrategy):
     def __init__(self, connection: sqlite3.Connection) -> None:

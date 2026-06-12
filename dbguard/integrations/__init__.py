@@ -1,3 +1,3 @@
 """Framework integrations for DBGuard."""
-from .base import FrameworkIntegration
+from .base_framework_integration import FrameworkIntegration
 

@@ -1,10 +1,9 @@
 from typing import Any, Dict
 
 from django.conf import settings
-from django.db import transaction
 
-from dbguard.integrations.error_codes import IntegrationError
-from dbguard.integrations.base import FrameworkIntegration
+from .error_codes import IntegrationError
+from .base_framework_integration import FrameworkIntegration
 
 
 class DjangoIntegration(FrameworkIntegration):
@@ -58,13 +57,4 @@ class DjangoIntegration(FrameworkIntegration):
             )
 
         return mode
-
-    def register_post_save_hook(self, callback: callable) -> None:
-        """
-        Register a callback to execute after Django transaction commit.
-
-        Args:
-            callback: Callable to execute post-save
-        """
-        transaction.on_commit(callback)
 
