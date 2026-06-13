@@ -1,5 +1,6 @@
 """Custom exceptions for DBGuard."""
-from typing import Dict, Any
+
+from typing import Any, Dict
 
 from .base_guard_exception import BaseGuardException
 
@@ -27,7 +28,3 @@ class StateMismatchError(BaseGuardException):
         self.differences = differences or {}
         self.table_name = table_name
         self.primary_key_value = primary_key_value
-
-
-
-

@@ -1,0 +1,19 @@
+[flake8]
+exclude =
+    __init__.py
+    .git,
+    */test/__init__.py,
+    .github,
+    .pytest_cache,
+    __pycache__,
+    *.pyc
+max-line-length=150
+max-doc-length=200
+ignore = ANN101, ANN102, ANN204, D106, W503, ANN401
+per-file-ignores =
+    __init__.py: F401, F405, D104, D107
+    backend/relation_tracker_backend/tests/*: ANN201, ANN202, ANN001, F401, D100
+    *conftest.py: ANN201, ANN001, D103, ANN204, D100, D107
+
+show_source=True
+statistics=True

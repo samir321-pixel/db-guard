@@ -1,40 +1,39 @@
+"""Module for validating configuration structures."""
+
 from typing import Any, Dict
+
 from dbguard.config_loader.error_codes import ConfigLoadErrorCode
-from dbguard.config_loader.strategies import PostgresConfigLoader, SQLiteConfigLoader
-from dbguard.databases.enums.database_type import DatabaseType
 
 
 class ConfigValidator:
-    def __init__(self) -> None:
-        self._strategies = {
-            DatabaseType.POSTGRESQL.value: PostgresConfigLoader(),
-            DatabaseType.SQLITE3.value: SQLiteConfigLoader(),
-        }
+    """
+    Validates the structure and content of the application configuration.
 
-    def validate(self, config: Dict[str, Any]) -> None:
-        """Centralized validation for all config fields."""
-        # 1. Mode Validation
-        mode = config.get("mode")
-        if mode is None:
-            raise ConfigLoadErrorCode("Missing required field 'mode' in .db_guard file.")
+    This class provides methods to check if the configuration dictionary
+    adheres to the expected schema, ensuring all necessary keys and value
+    types are present.
+    """
 
-        # 2. Application Validation
-        application = config.get("application")
-        if application is None:
-            raise ConfigLoadErrorCode("Missing required field 'application' in .db_guard file.")
+    def __init__(self, config: Dict[str, Any]) -> None:
+        """Initializes the ConfigValidator."""
+        self.config = config
 
-        if str(application) != "Django":  # Assuming DEFAULT_APPLICATION
-            raise ConfigLoadErrorCode(f"Unsupported application '{application}'.")
+    def validate(self) -> None:
+        """
+        Validates the entire configuration dictionary.
 
-        # 3. Database Validation
-        db_config = config.get("database", {})
-        if not db_config:
-            raise ConfigLoadErrorCode("Missing required field 'database' in .db_guard file.")
+        Args:
+            config: The configuration dictionary to validate.
 
-        db_type = db_config.get("type", "postgresql")
-        strategy = self._strategies.get(db_type)
-
-        if not strategy:
-            raise ConfigLoadErrorCode(f"No config strategy for: {db_type}")
-
-        strategy.validate(db_config)
+        Raises:
+            ConfigLoadErrorCode: If the configuration is missing essential keys
+                                 like 'application', 'db_type', 'database', or 'mode'.
+        """
+        if "application" not in self.config:
+            raise ConfigLoadErrorCode("Missing 'application' in configuration.")
+        if "db_type" not in self.config:
+            raise ConfigLoadErrorCode("Missing 'db_type' in configuration.")
+        if "database" not in self.config:
+            raise ConfigLoadErrorCode("Missing 'database' in configuration.")
+        if "mode" not in self.config:
+            raise ConfigLoadErrorCode("Missing 'mode' in configuration.")

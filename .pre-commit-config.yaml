@@ -1,0 +1,54 @@
+repos:
+  # The following section configures pre-commit hooks from the pre-commit/pre-commit-hooks repository.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.1.0
+    hooks:
+      - id: check-added-large-files
+        args: [ '--maxkb=1024' ] # Check for large added files (greater than 1024 KB).
+      - id: check-ast # Check for Python syntax tree issues.
+      - id: check-builtin-literals # Check for common literals like None, True, False.
+      - id: check-docstring-first # Ensure that docstrings come before code.
+      - id: check-executables-have-shebangs # Check that executable files have shebangs.
+        exclude: frontend
+      - id: check-json # Validate JSON files.
+      - id: check-byte-order-marker # Check for byte order markers in text files.
+      - id: check-case-conflict # Check for filename case conflicts (case-insensitive file systems).
+      - id: check-merge-conflict # Check for Git merge conflict markers.
+      - id: check-symlinks # Check for symlinks that point to non-existent files.
+      - id: detect-private-key # Detect private keys in files.
+      - id: destroyed-symlinks # Check for destroyed symlinks.
+      - id: detect-aws-credentials
+        args: [ --allow-missing-credentials ] # Detect AWS credentials with the option to allow missing credentials.
+      - id: mixed-line-ending
+        args: [ '--fix=lf' ] # Check and fix line endings, converting them to LF.
+        exclude: frontend
+      - id: check-yaml # Check if YAML files are correctly formatted.
+      - id: end-of-file-fixer # Ensure that files end with a newline character.
+      - id: trailing-whitespace # Check for trailing whitespace at the end of lines.
+      - id: debug-statements # Detect common debug statements like 'print' and 'pdb'.
+      - id: requirements-txt-fixer # Auto-format 'requirements.txt' files.
+
+  # This section configures an alternative Black hook using a different repository and Python version.
+  - repo: https://github.com/ambv/black
+    rev: "24.8.0"
+    hooks:
+      - id: black # Configure Black code formatter.
+
+  - repo: https://github.com/timothycrosley/isort
+    rev: "5.13.2"
+    hooks:
+      - id: isort
+        args: [ "--profile", "black" ]
+
+  - repo: https://github.com/pycqa/flake8
+    rev: "7.1.1"
+    hooks:
+      - id: flake8
+        args: [ "--config=.flake8" ]
+        additional_dependencies: [ flake8-docstrings, flake8-annotations ]
+
+  - repo: https://github.com/PyCQA/bandit
+    rev: "1.7.10"
+    hooks:
+      - id: bandit
+        language_version: python3

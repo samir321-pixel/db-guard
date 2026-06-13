@@ -1,4 +1,5 @@
-"""Core state validation logic for DBGuard."""
+"""Module for validating the state of database rows."""
+
 import logging
 from typing import Any, Dict
 
@@ -8,7 +9,12 @@ logger = logging.getLogger(__name__)
 
 
 class StateValidator:
-    """Validates database state against expected state."""
+    """
+    Provides functionality to validate the state of a database row against an expected state.
+
+    This class compares the actual data retrieved from a database row with a predefined
+    expected state, considering the application's operating mode (e.g., STRICT, LAX).
+    """
 
     @staticmethod
     def validate(
@@ -18,8 +24,23 @@ class StateValidator:
         primary_key_value: Any,
         mode: str = "STRICT",
     ) -> bool:
-        differences = StateValidator._find_differences(expected_state, actual_state)
+        """
+        Validates the actual state of a row against the expected state.
 
+        Args:
+            expected_state: A dictionary representing the expected state of the row.
+            actual_state: A dictionary representing the actual state of the row fetched from the database.
+            table_name: The name of the table the row belongs to.
+            primary_key_value: The primary key value of the row.
+            mode: The operating mode ("STRICT" or "LAX").
+
+        Returns:
+            True if the actual state matches the expected state according to the mode, False otherwise.
+
+        Raises:
+            ValueError: If the operating mode is not recognized.
+        """
+        differences = StateValidator._find_differences(expected_state, actual_state)
         if not differences:
             return True
         error_message = StateValidator._format_error_message(
@@ -100,4 +121,3 @@ class StateValidator:
             f"🛡️  DBGuard State Mismatch Detected{context_suffix}\n"
             f"Mismatched fields:\n{diff_details}"
         )
-

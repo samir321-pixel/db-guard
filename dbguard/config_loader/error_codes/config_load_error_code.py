@@ -3,4 +3,5 @@
 
 class ConfigLoadErrorCode(Exception):
     """Raised when configuration loading fails."""
+
     pass

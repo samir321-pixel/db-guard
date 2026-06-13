@@ -1,11 +1,24 @@
+"""PostgreSQL database adapter."""
+
+from typing import Any, Dict
+
 import psycopg2
 from psycopg2.extras import RealDictCursor
-from typing import Any, Dict
-from dbguard.databases.executors.postgres import PostgreSQLExecutor
+
 from dbguard.databases.error_codes import ExecutorError
+from dbguard.databases.executors.postgres import PostgreSQLExecutor
+
 from .base_adapters import BaseAdapters
 
+
 class PostgresqlAdapter(BaseAdapters):
+    """
+    Adapter for connecting to and executing commands on a PostgreSQL database.
+
+    This class provides the necessary logic to establish a connection
+    to a PostgreSQL database using provided credentials and configuration.
+    """
+
     def get_adapter(self, db_config: Dict[str, Any]) -> PostgreSQLExecutor:
         """Connects to Postgres and returns an initialized executor."""
         try:
