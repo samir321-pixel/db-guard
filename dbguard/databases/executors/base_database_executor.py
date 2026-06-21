@@ -11,8 +11,10 @@ class BaseDatabaseExecutorStrategy(ABC):
     def fetch_row_by_primary_key(
         self, table_name: str, primary_key_column: str, primary_key_value: Any
     ) -> Optional[Dict[str, Any]]:
+        """Abstract method to fetch row by primary key value."""
         pass
 
     @abstractmethod
     def close(self) -> None:
+        """Abstract method to close the database connection."""
         pass

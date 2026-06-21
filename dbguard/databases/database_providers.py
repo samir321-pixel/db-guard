@@ -2,25 +2,26 @@
 
 from typing import TYPE_CHECKING, Any, Dict
 
+from dbguard.common.enums import DatabaseType
 from dbguard.databases.adapters import PostgresqlAdapter, SQLiteAdapter
-from dbguard.databases.enums import DatabaseType
 
 if TYPE_CHECKING:
-    from dbguard.config_loader.strategies import (
-        PostgresConfigLoader,
-        SQLiteConfigLoader,
-    )
+    from dbguard.databases.adapters.base_adapters import BaseAdapters
 
 
 class DatabaseProvider:
+    """Class for managing and providing database adapters."""
+
     _registry: Dict[DatabaseType, "BaseAdapters"] = {}
 
     @classmethod
-    def register(cls, db_type: DatabaseType, provider: "BaseAdapters"):
+    def register(cls, db_type: DatabaseType, provider: "BaseAdapters") -> None:
+        """Register a database adapter."""
         cls._registry[db_type] = provider
 
     @classmethod
     def get_executor(cls, db_config: Dict[str, Any]) -> Any:
+        """Return database executor for given database type."""
         db_type = DatabaseType(db_config.get("type"))
         provider = cls._registry.get(db_type)
         if not provider:

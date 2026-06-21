@@ -25,7 +25,7 @@ class StateValidator:
         mode: str = "STRICT",
     ) -> bool:
         """
-        Validates the actual state of a row against the expected state.
+        Validate the actual state of a row against the expected state.
 
         Args:
             expected_state: A dictionary representing the expected state of the row.

@@ -18,7 +18,7 @@ class SQLiteAdapter(BaseAdapters):
 
     def get_adapter(self, db_config: Dict[str, Any]) -> SQLite3Executor:
         """
-        Connects to an SQLite database file and returns an initialized executor.
+        Connect to an SQLite database file and returns an initialized executor.
 
         Args:
             db_config: A dictionary containing SQLite connection details,

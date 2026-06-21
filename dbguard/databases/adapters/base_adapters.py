@@ -15,7 +15,7 @@ class BaseAdapters(ABC):
     @abstractmethod
     def get_adapter(self, db_config: Dict[str, Any]) -> Any:
         """
-        Gets the appropriate database adapter based on the configuration.
+        Get the appropriate database adapter based on the configuration.
 
         Args:
             db_config: A dictionary containing the database connection details.

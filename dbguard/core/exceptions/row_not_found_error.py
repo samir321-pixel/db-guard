@@ -12,7 +12,7 @@ class RowNotFoundError(BaseGuardException):
         self, message: str, table_name: str, primary_key_value: Any | None = None
     ) -> None:
         """
-        Initializes the RowNotFoundError.
+        Initialize the RowNotFoundError.
 
         Args:
             message: The error message.

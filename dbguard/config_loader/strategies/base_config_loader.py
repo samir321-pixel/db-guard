@@ -15,7 +15,7 @@ class BaseConfigLoader(ABC):
     @abstractmethod
     def validate(self, config: Dict[str, Any]) -> None:
         """
-        Validates the database-specific configuration.
+        Validate the database-specific configuration.
 
         Args:
             config: A dictionary containing the database configuration.

@@ -15,25 +15,20 @@ class ConfigValidator:
     """
 
     def __init__(self, config: Dict[str, Any]) -> None:
-        """Initializes the ConfigValidator."""
+        """Initialize the ConfigValidator."""
         self.config = config
 
     def validate(self) -> None:
         """
-        Validates the entire configuration dictionary.
-
-        Args:
-            config: The configuration dictionary to validate.
+        Validate the entire configuration dictionary.
 
         Raises:
             ConfigLoadErrorCode: If the configuration is missing essential keys
-                                 like 'application', 'db_type', 'database', or 'mode'.
+                                 like 'type', 'database', or 'mode'.
         """
-        if "application" not in self.config:
-            raise ConfigLoadErrorCode("Missing 'application' in configuration.")
-        if "db_type" not in self.config:
-            raise ConfigLoadErrorCode("Missing 'db_type' in configuration.")
         if "database" not in self.config:
             raise ConfigLoadErrorCode("Missing 'database' in configuration.")
+        if "type" not in self.config.get("database"):
+            raise ConfigLoadErrorCode("Missing 'type' in configuration.")
         if "mode" not in self.config:
             raise ConfigLoadErrorCode("Missing 'mode' in configuration.")

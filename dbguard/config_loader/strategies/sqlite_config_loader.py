@@ -17,7 +17,7 @@ class SQLiteConfigLoader(BaseConfigLoader):
 
     def validate(self, config: Dict[str, Any]) -> None:
         """
-        Validates the SQLite database configuration.
+        Validate the SQLite database configuration.
 
         Checks for the presence of the 'path' key.
 

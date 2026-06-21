@@ -17,7 +17,7 @@ class PostgresConfigLoader(BaseConfigLoader):
 
     def validate(self, config: Dict[str, Any]) -> None:
         """
-        Validates the PostgreSQL database configuration.
+        Validate the PostgreSQL database configuration.
 
         Checks for the presence of 'user', 'password', 'host', 'port', and 'database' keys.
 

@@ -1,4 +1,4 @@
-"""PostgreSQL database adapter."""
+"""This module provides adapter for connecting to and executing commands on a PostgreSQL database."""
 
 from typing import Any, Dict
 
@@ -20,7 +20,7 @@ class PostgresqlAdapter(BaseAdapters):
     """
 
     def get_adapter(self, db_config: Dict[str, Any]) -> PostgreSQLExecutor:
-        """Connects to Postgres and returns an initialized executor."""
+        """Connect to Postgres and returns an initialized executor."""
         try:
             params = {k: v for k, v in db_config.items() if k != "type"}
             conn = psycopg2.connect(
