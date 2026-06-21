@@ -1,48 +1,17 @@
-[build-system]
-requires = ["setuptools>=61.0"]
-build-backend = "setuptools.build_meta"
-
 [project]
-name = "db_guard"
+name = "dbguard"
 version = "0.1.0"
+description = ""
 authors = [
-  { name="Samir", email="your.email@example.com" },
+    {name = "Samir Saitwal",email = "Saitwalsamir@gmail.com"}
 ]
-description = "Database integrity verification system - validate actual DB state matches expected state after save operations"
-readme = "README.md"
-requires-python = ">=3.8"
-license = {text = "MIT"}
-keywords = ["database", "verification", "integrity", "django", "postgresql", "validation"]
-classifiers = [
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
-    "Development Status :: 3 - Alpha",
-    "Intended Audience :: Developers",
-    "Framework :: Django",
-    "Topic :: Database",
-    "Topic :: Software Development :: Libraries :: Python Modules",
-]
+requires-python = ">=3.14"
 dependencies = [
-    "psycopg2-binary>=2.9.0",
+    "psycopg2-binary (>=2.9.12,<3.0.0)",
+    "pre-commit (>=4.6.0,<5.0.0)"
 ]
 
-[project.optional-dependencies]
-dev = [
-    "pytest>=7.0",
-    "pytest-cov>=3.0",
-    "black>=22.0",
-    "flake8>=4.0",
-    "mypy>=0.950",
-    "django>=3.2",
-]
 
-[project.urls]
-Homepage = "https://github.com/username/db-guard"
-Repository = "https://github.com/username/db-guard"
-Issues = "https://github.com/username/db-guard/issues"
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

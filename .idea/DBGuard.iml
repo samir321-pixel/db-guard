@@ -6,7 +6,7 @@
       <sourceFolder url="file://$MODULE_DIR$/dbguard" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/dbguard/common" isTestSource="false" />
     </content>
-    <orderEntry type="jdk" jdkName="Python 3.14 (env) (3)" jdkType="Python SDK" />
+    <orderEntry type="jdk" jdkName="Python 3.14 (testenv)" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
   <component name="PyDocumentationSettings">

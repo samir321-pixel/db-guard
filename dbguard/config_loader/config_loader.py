@@ -15,6 +15,11 @@ if TYPE_CHECKING:
 class ConfigLoader:
     """This class is used to load the database-specific configuration."""
 
+    CONFIG_LOADER_STRATEGY_REGISTRY: Dict[DatabaseType, type["BaseConfigLoader"]] = {
+        DatabaseType.POSTGRESQL: PostgresConfigLoader,
+        DatabaseType.SQLITE3: SQLiteConfigLoader,
+    }
+
     def __init__(self, config_path: str = ".db_guard") -> None:
         """Initialize the ConfigLoader."""
         self.config_path = config_path
@@ -22,12 +27,6 @@ class ConfigLoader:
         self.validator = ConfigValidator(self.config)
         self.validator.validate()
         self.db_strategy = self._get_db_strategy()
-        self.config_loader_strategy_registry: Dict[
-            DatabaseType, type["BaseConfigLoader"]
-        ] = {
-            DatabaseType.POSTGRESQL: PostgresConfigLoader,
-            DatabaseType.SQLITE3: SQLiteConfigLoader,
-        }
 
     def _load_config(self) -> Dict[str, Any]:
         """Load the database configuration."""
@@ -55,7 +54,7 @@ class ConfigLoader:
                 f"Unsupported database type string: {db_type_str}"
             )
 
-        loader_class = self.config_loader_strategy_registry.get(db_type_enum)
+        loader_class = self.CONFIG_LOADER_STRATEGY_REGISTRY.get(db_type_enum)
         if not loader_class:
             raise ConfigLoadErrorCode(
                 f"No configuration loader registered for database type: {db_type_enum}"
